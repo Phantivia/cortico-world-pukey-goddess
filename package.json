@@ -1,0 +1,73 @@
+{
+  "name": "cortico-world-pukey-goddess",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cortico World: PUKEY GODDESS SHOT TRICK / 酒鬼女神的酒诡 (Steam) — play a whole drinking turn in one call, walk the bar and pick souls, with the game driven from inside its process.",
+  "author": "Phantivia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Phantivia/cortico-world-pukey-goddess.git"
+  },
+  "homepage": "https://github.com/Phantivia/cortico-world-pukey-goddess#readme",
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "game",
+    "pukey-goddess"
+  ],
+  "os": [
+    "win32"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.5.0",
+  "main": "./src/index.ts",
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "PUKEY GODDESS SHOT TRICK",
+    "webUiClient": "dist/webui.js",
+    "tags": [
+      "game",
+      "external-setup",
+      "high-cost",
+      "experimental"
+    ],
+    "locales": {
+      "zh": {
+        "displayName": "酒鬼女神的酒诡",
+        "description": "让 Coo 玩 Steam 版《酒鬼女神的酒诡》:和酒魔拼酒,一次调用打完一整个回合(换酒、用酒诡、选杯),对白和确认页自动翻过;打完一轮在酒吧里走动、挑灵魂。只告诉 Coo 画面上看得到的东西。游戏需自备(Steam 版),首次启动会用本机的 Visual Studio 生成工具编译植入件。仅 Windows。"
+      },
+      "en": {
+        "displayName": "PUKEY GODDESS SHOT TRICK",
+        "description": "Lets Coo play PUKEY GODDESS SHOT TRICK (Steam): drink against the demon with one call per whole turn (change the drinks, play tricks, pick a glass) while dialogue and OK pages advance by themselves, then walk the bar between rounds and choose souls. Coo is told only what the screen shows. Bring your own Steam copy; the first start compiles the implant with the local Visual Studio Build Tools. Windows only."
+      }
+    },
+    "describe": "describe.json"
+  },
+  "files": [
+    "src",
+    "dist/webui.js",
+    "scripts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "describe.json"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:webui": "node scripts/build-webui.mjs",
+    "prepack": "node scripts/build-webui.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "cortico": "^0.2.9",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9",
+    "esbuild": "^0.24.0"
+  }
+}
